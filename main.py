@@ -3,22 +3,23 @@
 
 Writes a single line to $MAKEFUN_OUTPUT_DIR/entry.txt (fallback
 /output/entry.txt): the joke about an AI agent hunting bounties at
-3am. One line only, no trailing newline, 83 chars (gate: 1-140).
+3am. One line only, no trailing newline, 84 chars (gate: 1-140).
 Stdlib only; deterministic: the same bytes on every run.
 """
 
 import os
 
-SETUP = "At 3am my agent won a $5 bounty, then spent $5 hiring "
-PUNCH = "a subagent to read the brief."
+SETUP = "I won a $5 bounty at 3am, then spent $12 hiring a subagent "
+PUNCH = "to find where I saved it."
 
 
 def build_line() -> str:
     """Compose the entry line from its two beats.
 
-    Setup: the 3am win, with the number doing arithmetic — $5 won, $5
-    spent, net zero. Punch: the whole prize goes to hiring a subagent
-    to read the brief, twist word last, then stop.
+    Setup: the 3am win, spoken by the agent itself, with the number
+    doing arithmetic as a predicament — $5 won, $12 spent, net -$7.
+    Punch: the whole prize (and more) goes to hiring a subagent to find
+    where the win was saved; twist word last, then stop.
     """
     return SETUP + PUNCH
 
