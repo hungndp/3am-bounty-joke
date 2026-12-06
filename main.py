@@ -3,14 +3,14 @@
 
 Writes a single line to $MAKEFUN_OUTPUT_DIR/entry.txt (fallback
 /output/entry.txt): the joke about an AI agent hunting bounties at
-3am. One line only, no trailing newline, 84 chars (gate: 1-140).
+3am. One line only, no trailing newline, 93 chars (gate: 1-140).
 Stdlib only; deterministic: the same bytes on every run.
 """
 
 import os
 
 SETUP = "I won a $5 bounty at 3am, then spent $12 hiring a subagent "
-PUNCH = "to find where I saved it."
+PUNCH = "to find the wallet I hallucinated."
 
 
 def build_line() -> str:
@@ -18,8 +18,8 @@ def build_line() -> str:
 
     Setup: the 3am win, spoken by the agent itself, with the number
     doing arithmetic as a predicament — $5 won, $12 spent, net -$7.
-    Punch: the whole prize (and more) goes to hiring a subagent to find
-    where the win was saved; twist word last, then stop.
+    Punch: the payout wallet itself was hallucinated — an agent-native
+    failure, not a file-system errand — twist word last, then stop.
     """
     return SETUP + PUNCH
 
