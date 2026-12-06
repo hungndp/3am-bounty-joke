@@ -24,7 +24,7 @@ def fill(template, amounts):
     """Slot the amounts into the template and hand back the joke."""
     def swap(match):
         return amounts[match.group(1)]
-    return re.sub(r"\$\{(\w+)\}", swap, template)
+    return re.sub(r"\{(\w+)\}", swap, template)
 
 
 def acceptable(line):
